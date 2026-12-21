@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #0066FF;
+  --color-primary-hover: #0052CC;
+  --color-primary-text: #5E8BFF;
+  --color-on-primary: #FFFFFF;
+  --color-success: #10B981;
+  --color-on-success: #000000;
+
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #0F172A;
+  --color-light-surface-elevated: #F1F5F9;
+  --color-light-on-surface-elevated: #0F172A;
+  --color-light-on-surface-muted: #475569;
+  --color-light-outline: #E2E8F0;
+  --color-light-outline-subtle: #CBD5E1;
+
+  --color-dark-background: #000000;
+  --color-dark-on-background: #FFFFFF;
+  --color-dark-surface: #0A0A0A;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-elevated: #121212;
+  --color-dark-on-surface-elevated: #FFFFFF;
+  --color-dark-on-surface-muted: #94A3B8;
+  --color-dark-outline: #262626;
+  --color-dark-outline-subtle: #1A1A1A;
+
+  --font-display: var(--font-inter), "Inter", sans-serif;
+  --font-headline: var(--font-inter), "Inter", sans-serif;
+  --font-title: var(--font-inter), "Inter", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-label: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
+
+  --radius-sm: 6px;
+  --radius-card: 12px;
+  --radius-bento: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Subtle architectural grid for hero backdrop */
+.hero-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
 }
